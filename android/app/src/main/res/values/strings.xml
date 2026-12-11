@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">MINO POOL TRAINER</string>
+    <string name="dashboard_subtitle">Pool shot trainer: geometry, banks and collisions</string>
+    <string name="license_title">License</string>
+    <string name="lic_checking">Checking license…</string>
+    <string name="lic_none">No active license. Tap to activate.</string>
+    <string name="lic_active">Active: %1$s</string>
+    <string name="lic_expired">License expired</string>
+    <string name="lic_revoked">License revoked</string>
+    <string name="err_network">No connection to the license server. Try again.</string>
+    <string name="err_server_not_configured">The license server is not set up yet.</string>
+    <string name="err_invalid_key">Invalid key format (MINO-XXXX-XXXX-XXXX-XXXX).</string>
+    <string name="err_device_limit">Device limit reached for this license.</string>
+    <string name="activate_license">Activate license</string>
+    <string name="license_key_hint">License key</string>
+    <string name="activate">Activate</string>
+    <string name="training_mode">Training mode</string>
+    <string name="training_desc">Set up balls on the table and see cue, object and bank paths.</string>
+    <string name="settings">Settings</string>
+    <string name="settings_desc">Language and device info</string>
+    <string name="language">Language</string>
+    <string name="device_id">Installation ID</string>
+    <string name="version_label">Version %1$s</string>
+    <string name="back">Back</string>
+    <string name="err_suspended">This license is suspended. Contact support.</string>
+    <string name="err_rate_limited">Too many attempts. Please try again later.</string>
+    <string name="err_server">The license server returned an error. Try again later.</string>
+    <string name="lic_days_left">%1$d days left</string>
+    <string name="lic_lifetime">Lifetime</string>
+</resources>

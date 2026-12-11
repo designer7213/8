@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">MINO POOL TRAINER</string>
+    <string name="dashboard_subtitle">تمرین ضربه‌ی بیلیارد: هندسه، برگشت از دیواره و برخورد</string>
+    <string name="license_title">لایسنس</string>
+    <string name="lic_checking">در حال بررسی لایسنس…</string>
+    <string name="lic_none">لایسنس فعالی ندارید. برای فعال‌سازی بزنید.</string>
+    <string name="lic_active">فعال: %1$s</string>
+    <string name="lic_expired">لایسنس منقضی شده است</string>
+    <string name="lic_revoked">لایسنس باطل شده است</string>
+    <string name="err_network">اتصال به سرور لایسنس برقرار نشد. دوباره تلاش کنید.</string>
+    <string name="err_server_not_configured">سرور لایسنس هنوز راه‌اندازی نشده است.</string>
+    <string name="err_invalid_key">قالب کلید نامعتبر است (MINO-XXXX-XXXX-XXXX-XXXX).</string>
+    <string name="err_device_limit">سقف دستگاه‌های این لایسنس پر شده است.</string>
+    <string name="activate_license">فعال‌سازی لایسنس</string>
+    <string name="license_key_hint">کلید لایسنس</string>
+    <string name="activate">فعال‌سازی</string>
+    <string name="training_mode">حالت تمرین</string>
+    <string name="training_desc">توپ‌ها را روی میز بچین و مسیر توپ سفید، توپ هدف و برگشت‌ها را ببین.</string>
+    <string name="settings">تنظیمات</string>
+    <string name="settings_desc">زبان و اطلاعات دستگاه</string>
+    <string name="language">زبان</string>
+    <string name="device_id">شناسه‌ی نصب</string>
+    <string name="version_label">نسخه %1$s</string>
+    <string name="back">بازگشت</string>
+    <string name="err_suspended">این لایسنس معلق شده است. با پشتیبانی تماس بگیرید.</string>
+    <string name="err_rate_limited">تلاش‌ها بیش از حد مجاز است. کمی بعد دوباره امتحان کنید.</string>
+    <string name="err_server">سرور لایسنس خطا داد. کمی بعد دوباره امتحان کنید.</string>
+    <string name="lic_days_left">%1$d روز باقی مانده</string>
+    <string name="lic_lifetime">مادام‌العمر</string>
+</resources>
