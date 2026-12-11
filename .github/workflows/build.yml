@@ -1,0 +1,71 @@
+name: Android Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      MINO_API_BASE: ${{ vars.MINO_API_BASE }}
+      MINO_PUBLIC_KEY: ${{ vars.MINO_PUBLIC_KEY }}
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Unit tests
+        run: gradle testDebugUnitTest
+
+      - name: Lint
+        run: gradle lintDebug
+
+      - name: Build debug APK
+        run: gradle assembleDebug
+
+      - name: Verify APK
+        run: test -f app/build/outputs/apk/debug/app-debug.apk && ls -lh app/build/outputs/apk/debug/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mino-pool-trainer-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/
+
+      - name: Build info
+        env:
+          CONNECTED: ${{ vars.MINO_API_BASE != '' && vars.MINO_PUBLIC_KEY != '' }}
+        run: |
+          echo "### MINO POOL TRAINER build" >> $GITHUB_STEP_SUMMARY
+          echo "- Commit: ${GITHUB_SHA::7}" >> $GITHUB_STEP_SUMMARY
+          echo "- APK: $(du -h app/build/outputs/apk/debug/app-debug.apk | cut -f1)" >> $GITHUB_STEP_SUMMARY
+          echo "- License server connected: $CONNECTED" >> $GITHUB_STEP_SUMMARY
+
+  backend-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax check
+        run: find backend -name '*.php' -print0 | xargs -0 -n1 php -l
